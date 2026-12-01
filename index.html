@@ -1055,115 +1055,140 @@
         width: 100%;
       }
 
-      /* Map: flow layout instead of an absolutely positioned stage */
-
-      .map-section {
-        padding: clamp(56px, 8vw, 96px) 0;
-        background:
-          radial-gradient(60% 90% at 88% 0%, #e2f0fb 0%, rgba(226, 240, 251, 0) 62%),
-          var(--paper);
-      }
-
-      .map-section,
+      /* Map: keep floating overlay on tablet & mobile */
       .map-stage {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .map-stage {
-        display: contents;
-      }
-
-      .map-copy,
-      .map-card,
-      .recommend {
-        position: static;
-        width: auto;
-        min-width: 0;
-        margin-left: var(--gutter);
-        margin-right: var(--gutter);
+        height: clamp(460px, 68vw, 620px);
       }
 
       .map-copy {
-        order: 1;
-        max-width: 560px;
+        width: 44%;
+        top: 32px;
       }
 
-      .map-bg {
-        position: relative;
-        inset: auto;
-        order: 2;
-        aspect-ratio: 16 / 10;
-        margin: 28px var(--gutter) 0;
-        border-radius: 22px;
-        overflow: hidden;
-        box-shadow: 0 14px 40px rgba(70, 120, 170, 0.2);
+      .map-copy .section-title {
+        font-size: clamp(1.15rem, 2.2vw, 1.55rem);
       }
 
-      .map-bg::after {
-        display: none;
-      }
-
-      .map-bg img {
-        object-position: 70% 50%;
-      }
-
-      .map-hub.map-hub-mobile {
-        display: grid;
-        left: 50%;
-        top: 50%;
-      }
-
-      .map-lines,
-      .map-spark,
-      .map-zoom,
-      .map-stage > .map-hub {
-        display: none;
+      .map-copy .body-text {
+        font-size: 0.78rem;
+        line-height: 1.75;
       }
 
       .map-card {
-        order: 3;
-        margin-top: 12px;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: #fff;
-        border-color: var(--line);
+        width: auto;
+        min-width: 0;
+        max-width: 34%;
+        padding: 6px 8px;
+        gap: 6px;
+        border-radius: 10px;
       }
 
-      .map-card--exhibition {
-        margin-top: 24px;
+      .map-thumb {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 36px;
+        border-radius: 6px;
+      }
+
+      .map-thumb--people svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .map-card-kind {
+        font-size: 0.72rem;
+      }
+
+      .map-card-text,
+      .map-card-place {
+        font-size: 0.58rem;
+        line-height: 1.35;
       }
 
       .recommend {
-        order: 4;
-        margin-top: 24px;
-        background: #fff;
-        border-color: var(--line);
+        width: auto;
+        min-width: 0;
+        max-width: calc(100% - var(--gutter) * 2);
+        top: auto;
+        bottom: 20px;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .recommend-avatar {
+        width: 34px;
+        height: 34px;
+      }
+
+      .recommend-title {
+        font-size: 0.7rem;
+      }
+
+      .recommend-text {
+        font-size: 0.65rem;
+        line-height: 1.5;
+      }
+
+      .recommend .button {
+        padding: 6px 12px;
+        font-size: 0.68rem;
+      }
+
+      .map-zoom {
+        display: none;
       }
 
     }
 
-    @media (max-width: 1180px) and (min-width: 621px) {
+    @media (max-width: 620px) {
 
-      .map-section {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 14px;
-        padding-left: var(--gutter);
-        padding-right: var(--gutter);
+      .map-stage {
+        height: 540px;
       }
 
-      .map-copy,
-      .map-bg,
-      .recommend {
-        grid-column: 1 / -1;
-        margin-left: 0;
-        margin-right: 0;
+      .map-copy {
+        width: calc(100% - var(--gutter) * 2);
+        top: 24px;
+      }
+
+      .map-copy .body-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* Mobile portrait coordinates for the 5 floating cards */
+      .map-hub {
+        left: 50%;
+        top: 53%;
+        width: 40px;
+        height: 40px;
+        margin: -20px 0 0 -20px;
+      }
+
+      .map-hub svg {
+        width: 20px;
+        height: 20px;
       }
 
       .map-card {
-        margin-left: 0;
-        margin-right: 0;
+        max-width: 44%;
+      }
+
+      .map-card--exhibition { left: 4%;  top: 32%; }
+      .map-card--event      { left: 52%; top: 32%; }
+      .map-card--people     { left: 4%;  top: 56%; }
+      .map-card--cafe       { left: 54%; top: 52%; }
+      .map-card--project    { left: 48%; top: 69%; }
+
+      .recommend {
+        bottom: 14px;
+        padding: 8px 10px;
+      }
+
+      .recommend-text br {
+        display: none;
       }
 
     }
@@ -1356,7 +1381,7 @@
 
       <p class="hero-note hand">
         ひとつの出会いが、<br>
-        　新しい景色をつくる。
+         新しい景色をつくる。
       </p>
 
     </section>
@@ -1390,7 +1415,7 @@
 
           <p class="concept-note hand">
             AIが、あなたにとっての<br>
-            　“あってほしい出会い”を見つける。
+             “あってほしい出会い”を見つける。
           </p>
 
           <ul class="circles">
@@ -1734,7 +1759,7 @@
 
       <p class="privacy-note hand">
         まだ見ぬ出会いが、<br>
-        　　　この街にある。
+           この街にある。
       </p>
 
       <img
