@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet"
   >
 
@@ -679,6 +679,7 @@
       padding: 9px 16px;
       border: 1px solid var(--teal-soft);
       border-radius: 999px;
+      font-family: var(--font-body);
       font-size: 0.74rem;
       font-weight: 500;
       line-height: 1.4;
@@ -687,6 +688,7 @@
       white-space: nowrap;
       color: #24607a;
       background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
@@ -1465,8 +1467,6 @@
 
     <!-- =======================================================
          02 CO-CREATION MAP
-         The map is a visual mock-up: cards and controls are
-         not interactive.
     ======================================================== -->
 
     <section class="map-section" id="map">
@@ -1610,16 +1610,15 @@
             </p>
           </div>
 
-          <a
+          <!-- Replaced external Figma link with instant interactive prototype modal -->
+          <button
+            type="button"
             class="button"
-            href="https://score-clean-23536865.figma.site/"
-            target="_blank"
-            rel="noopener"
+            onclick="openPPDemo()"
           >
-            詳しく見る
+            AIデモを体験
             <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-            <span class="sr-only">（プロトタイプを別タブで開く）</span>
-          </a>
+          </button>
 
         </aside>
 
@@ -1799,6 +1798,178 @@
   </footer>
 
 
+  <!-- =========================================================
+       INTERACTIVE 30-SEC AI MATCHING PROTOTYPE MODAL
+  ========================================================== -->
+  <style>
+    #pp-demo-trigger {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9998;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(44, 83, 132, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #pp-demo-trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(31, 159, 174, 0.45);
+    }
+    #pp-demo-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(34, 66, 105, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: var(--font-body);
+    }
+    #pp-demo-card {
+      background: #ffffff;
+      color: var(--ink);
+      width: 100%;
+      max-width: 680px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 25px 50px -12px rgba(24, 58, 98, 0.45);
+      animation: ppFadeUp 0.25s ease;
+    }
+    @keyframes ppFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pp-header {
+      background: linear-gradient(120deg, var(--navy) 0%, #246f8e 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pp-steps {
+      display: flex;
+      background: var(--paper);
+      padding: 8px 16px;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pp-step-pill {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pp-step-pill.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .pp-body {
+      padding: 22px 24px;
+      min-height: 300px;
+      line-height: 1.65;
+    }
+    .pp-tag-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pp-tag-btn.selected, .pp-tag-btn:hover {
+      border-color: var(--teal);
+      background: #eef9fa;
+    }
+    .pp-primary-btn {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 14px;
+      transition: opacity 0.2s;
+    }
+    .pp-primary-btn:hover { opacity: 0.92; }
+    .pp-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .pp-metric-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .pp-blind-card {
+      background: linear-gradient(135deg, #f6fafd 0%, #eaf6f8 100%);
+      border: 1.5px solid var(--teal-soft);
+      border-radius: 14px;
+      padding: 16px;
+    }
+  </style>
+
+  <button type="button" id="pp-demo-trigger" onclick="openPPDemo()">
+    <span>🐾</span> AI 偏愛マッチング Demo（30秒体験）
+  </button>
+
+  <div id="pp-demo-overlay" onclick="if(event.target===this) closePPDemo()">
+    <div id="pp-demo-card">
+      <div class="pp-header">
+        <div>
+          <div style="font-size:10px; color:#bceef4; letter-spacing:0.12em;">PIXEL PAW AI ENGINE PROTOTYPE</div>
+          <div style="font-size:15px; font-weight:700; margin-top:2px;">「履歴書（History）」から「未来のValue-up」へ</div>
+        </div>
+        <button type="button" onclick="closePPDemo()" style="background:none;border:none;color:#d5e6f2;font-size:22px;cursor:pointer;line-height:1;">✕</button>
+      </div>
+
+      <div class="pp-steps">
+        <div class="pp-step-pill active" id="pill-1" onclick="renderPPStep(1)">1. 偏愛ログ入力</div>
+        <div class="pp-step-pill" id="pill-2" onclick="renderPPStep(2)">2. AI調査員分析</div>
+        <div class="pp-step-pill" id="pill-3" onclick="renderPPStep(3)">3. AI構成作家企画</div>
+        <div class="pp-step-pill" id="pill-4" onclick="renderPPStep(4)">4. 場の偶発マッチ</div>
+      </div>
+
+      <div class="pp-body" id="pp-step-content"></div>
+    </div>
+  </div>
+
   <script>
 
     /* ---------------------------------------------------------
@@ -1840,6 +2011,121 @@
         element.classList.add("visible");
       });
 
+    }
+
+    /* ---------------------------------------------------------
+       30-SEC INTERACTIVE AI MATCHING DEMO
+    --------------------------------------------------------- */
+
+    let selectedPersona = 0;
+    const personas = [
+      {
+        title: "🍶 地方の老舗酒蔵＆里山古民家巡り（継続歴：7年）",
+        log: "週末ごとに全国のマイナー酒蔵を120軒以上訪問。建築意匠と発酵文化の記録ノートをSNSで発信。",
+        years: "7年継続",
+        niche: "上位 0.8%",
+        hiddenSkill: "地域ストーリー設計 × 空間動線デザイン",
+        pitchTitle: "【Blind企画】小型電動モビリティ × 酒々井・隠れ酒蔵ホッピング体験",
+        pitchTarget: "対象：モビリティ企業（企業版ふるさと納税）× 地方自治体・商業施設周辺",
+        pitchValue: "過境観光客（年数百万規模）を町内の老舗酒蔵・里山へ誘導するラストワンマイル体験設計。",
+        placeMatch: "TiB / 千葉県酒々井町エリア：空間デザイナー × 自治体観光担当と94%マッチ！"
+      },
+      {
+        title: "♨️ 秘湯・野湯とローカルサウナ探訪（継続歴：9年）",
+        log: "地図に載らない山間部の温泉泉質と外気浴スポットを独自基準でマッピング。Z世代向け記事も執筆。",
+        years: "9年継続",
+        niche: "上位 0.5%",
+        hiddenSkill: "体験プロデュース × コミュニティ熱狂化",
+        pitchTitle: "【Blind企画】遊休古民家 × 秘湯リトリート型オープンイノベーション合宿",
+        pitchTarget: "対象：都市型シェアオフィス運営 × 地方自治体（秩父・房総エリア）",
+        pitchValue: "『会議室では生まれない対話』を秘湯×古民家サウナ空間で設計し、企業の新規事業チームを誘致。",
+        placeMatch: "WeWork 渋谷 / 埼玉県秩父エリア：新規事業責任者 × 地域おこし協力隊と96%マッチ！"
+      }
+    ];
+
+    function openPPDemo() {
+      document.getElementById('pp-demo-overlay').style.display = 'flex';
+      renderPPStep(1);
+    }
+
+    function closePPDemo() {
+      document.getElementById('pp-demo-overlay').style.display = 'none';
+    }
+
+    function setActivePill(step) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('pill-' + i).classList.toggle('active', i === step);
+      }
+    }
+
+    function renderPPStep(step) {
+      setActivePill(step);
+      const p = personas[selectedPersona];
+      const box = document.getElementById('pp-step-content');
+
+      if (step === 1) {
+        box.innerHTML = `
+          <div style="font-size:11.5px;color:var(--teal);font-weight:700;margin-bottom:4px;">STEP 1｜履歴書不要・偏愛の可視化</div>
+          <h3 style="margin:0 0 8px 0;font-size:17px;color:var(--navy);">あなたの「3年以上語り続けられる偏愛」は何ですか？</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">学歴や職歴（History）ではなく、日常の行動ログから熱量を抽出します。サンプルを選択：</p>
+          ${personas.map((item, idx) => `
+            <button type="button" class="pp-tag-btn ${selectedPersona === idx ? 'selected' : ''}" onclick="selectedPersona=${idx};renderPPStep(1)">
+              <div style="font-weight:700;font-size:13.5px;color:var(--navy);">${item.title}</div>
+              <div style="font-size:12px;color:var(--ink);margin-top:4px;">📝 ログ抜粋：「${item.log}」</div>
+            </button>
+          `).join('')}
+          <button type="button" class="pp-primary-btn" onclick="renderPPStep(2)">AI調査員で「偏愛の真正性」を解析する →</button>
+        `;
+      } else if (step === 2) {
+        box.innerHTML = `
+          <div style="font-size:11.5px;color:var(--teal);font-weight:700;margin-bottom:4px;">STEP 2｜AIリサーチャー（マツコの知らない世界型・発掘エンジン）</div>
+          <h3 style="margin:0 0 8px 0;font-size:17px;color:var(--navy);">単なる趣味ではなく「実務転用可能な専門性」と認定</h3>
+          <div class="pp-metric-grid">
+            <div class="pp-metric-box">
+              <div style="font-size:11px;color:var(--muted);">熱量持続度</div>
+              <div style="font-size:17px;font-weight:700;color:var(--teal);margin-top:4px;">${p.years}</div>
+            </div>
+            <div class="pp-metric-box">
+              <div style="font-size:11px;color:var(--muted);">視点の希少性</div>
+              <div style="font-size:17px;font-weight:700;color:#2f8f86;margin-top:4px;">${p.niche}</div>
+            </div>
+            <div class="pp-metric-box">
+              <div style="font-size:11px;color:var(--muted);">バイアス排除</div>
+              <div style="font-size:17px;font-weight:700;color:var(--navy);margin-top:4px;">履歴書 0%</div>
+            </div>
+          </div>
+          <div style="background:#f9fbe7;border:1px solid #d4e898;padding:12px 14px;border-radius:12px;font-size:12.5px;color:var(--navy);">
+            <strong>💡 AIが抽出した潜在スキル：</strong> ${p.hiddenSkill}
+          </div>
+          <button type="button" class="pp-primary-btn" onclick="renderPPStep(3)">AI構成作家で「企業・自治体向け企画書」を自動生成 →</button>
+        `;
+      } else if (step === 3) {
+        box.innerHTML = `
+          <div style="font-size:11.5px;color:var(--teal);font-weight:700;margin-bottom:4px;">STEP 3｜AI構成作家（ブラインド提案カード自動生成）</div>
+          <h3 style="margin:0 0 10px 0;font-size:17px;color:var(--navy);">個人の「好き」を、大企業・自治体が買える企画へ翻訳</h3>
+          <div class="pp-blind-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+              <span style="background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;">BLIND PITCH（氏名・年齢非公開）</span>
+              <span style="font-size:12px;font-weight:700;color:var(--teal);">企画適合度 96%</span>
+            </div>
+            <div style="font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:6px;">${p.pitchTitle}</div>
+            <div style="font-size:12px;color:var(--ink);margin-bottom:6px;"><strong>提案先：</strong>${p.pitchTarget}</div>
+            <div style="font-size:12px;color:var(--ink);line-height:1.55;"><strong>提供価値（Value-up）：</strong>${p.pitchValue}</div>
+          </div>
+          <button type="button" class="pp-primary-btn" onclick="renderPPStep(4)">Co-creation Map（場のプレイスメイキング）へ接続 →</button>
+        `;
+      } else if (step === 4) {
+        box.innerHTML = `
+          <div style="font-size:11.5px;color:#2f8f86;font-weight:700;margin-bottom:4px;">STEP 4｜Place-making 空間での偶発性マッチング成立</div>
+          <h3 style="margin:0 0 10px 0;font-size:17px;color:var(--navy);">「空間はあるが化学反応が起きない場所」を活性化</h3>
+          <div style="background:#ebf8f5;border:1.5px solid #8bd8c7;border-radius:14px;padding:15px;margin-bottom:12px;">
+            <div style="font-weight:700;font-size:13.5px;color:#1d6b5e;margin-bottom:6px;">✨ リアルタイム共創アラート</div>
+            <div style="font-size:12.5px;color:#245951;line-height:1.55;">${p.placeMatch}</div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">まずはTiB SHOPでのタッチ＆トライからスタートし、シェアオフィスやオープンイノベーション拠点の活性化へと展開します。</p>
+          <button type="button" class="pp-primary-btn" onclick="closePPDemo();document.getElementById('map').scrollIntoView({behavior:'smooth'});">Co-creation Map に戻る 🗺️</button>
+        `;
+      }
     }
 
   </script>
